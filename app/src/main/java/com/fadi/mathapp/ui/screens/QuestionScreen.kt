@@ -2,6 +2,7 @@ package com.fadi.mathapp.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,10 +16,12 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -35,6 +38,7 @@ fun QuestionScreen(
     userAnswer: String,
     onAnswerChange: (String) -> Unit,
     onSubmit: () -> Unit,
+    onCancel: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val progress = if (uiState.totalQuestions > 0) {
@@ -47,6 +51,27 @@ fun QuestionScreen(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = "Correct: ${uiState.correctAnswers}",
+                color = Color(0xFF4CAF50),
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                text = "Wrong: ${uiState.wrongAnswers}",
+                color = Color(0xFFF44336),
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleMedium
+            )
+        }
+
         LinearProgressIndicator(
             progress = { progress },
             modifier = Modifier
@@ -110,7 +135,17 @@ fun QuestionScreen(
                 shape = MaterialTheme.shapes.large,
                 enabled = userAnswer.isNotEmpty()
             ) {
-                Text("SUBMIT", style = MaterialTheme.typography.titleMedium)
+                Text("NEXT", style = MaterialTheme.typography.titleMedium)
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            TextButton(onClick = onCancel) {
+                Text(
+                    text = "Cancel Quiz",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.labelLarge
+                )
             }
         }
     }
@@ -126,11 +161,14 @@ fun QuestionScreenPreview() {
                 totalQuestions = 10,
                 firstNum = 12,
                 secondNum = 5,
-                selectedOperation = "+"
+                selectedOperation = "+",
+                correctAnswers = 3,
+                wrongAnswers = 1
             ),
             userAnswer = "",
             onAnswerChange = {},
-            onSubmit = {}
+            onSubmit = {},
+            onCancel = {}
         )
     }
 }

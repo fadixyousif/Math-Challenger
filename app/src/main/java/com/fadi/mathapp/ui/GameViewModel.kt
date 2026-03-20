@@ -86,8 +86,8 @@ class GameViewModel : ViewModel() {
     private fun generateNewQuestion() {
         _uiState.update { currentState ->
             if (currentState.questionsCount < currentState.totalQuestions) {
-                val num1 = Random.nextInt(1, 21)
-                val num2 = Random.nextInt(1, 21)
+                val num1 = Random.nextInt(1, 31)
+                val num2 = Random.nextInt(1, 31)
 
                 currentState.copy(
                     questionsCount = currentState.questionsCount + 1,

@@ -2,8 +2,6 @@ package com.fadi.mathapp
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,6 +17,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.fadi.mathapp.ui.GameViewModel
 import com.fadi.mathapp.ui.screens.QuestionScreen
+import com.fadi.mathapp.ui.screens.ResultScreen
 import com.fadi.mathapp.ui.screens.StartHomeScreen
 
 enum class MathGameScreen() {
@@ -32,9 +31,6 @@ fun MathApp(
     viewModel: GameViewModel = viewModel(),
     navController: NavHostController = rememberNavController()
 ) {
-    // Get current back stack entry
-    val backStackEntry by navController.currentBackStackEntryAsState()
-    
     Scaffold(
         modifier = Modifier.fillMaxSize()
     ) { innerPadding ->
@@ -76,12 +72,26 @@ fun MathApp(
                     uiState = uiState,
                     userAnswer = viewModel.inputUserAnswer,
                     onAnswerChange = { viewModel.updateUserAnswer(it) },
-                    onSubmit = { viewModel.checkAnswer() }
+                    onSubmit = { viewModel.checkAnswer() },
+                    onCancel = {
+                        viewModel.resetGame()
+                        navController.navigate(MathGameScreen.Start.name) {
+                            popUpTo(MathGameScreen.Start.name) { inclusive = true }
+                        }
+                    }
                 )
             }
             
             composable(route = MathGameScreen.Results.name) {
-                // Results screen placeholder
+                ResultScreen(
+                    uiState = uiState,
+                    onPlayAgain = {
+                        viewModel.resetGame()
+                        navController.navigate(MathGameScreen.Start.name) {
+                            popUpTo(MathGameScreen.Start.name) { inclusive = true }
+                        }
+                    }
+                )
             }
         }
     }
