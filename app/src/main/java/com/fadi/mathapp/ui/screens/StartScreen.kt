@@ -80,7 +80,7 @@ fun StartHomeScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(bottom = 32.dp)
         ) {
-            val operations = listOf("+", "-", "×", "÷")
+            val operations = listOf("+", "-", "×")
             operations.forEach { op ->
                 ElevatedFilterChip(
                     selected = selectedOperation == op,
