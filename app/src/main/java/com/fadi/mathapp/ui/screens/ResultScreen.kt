@@ -31,22 +31,26 @@ import androidx.compose.ui.unit.sp
 import com.fadi.mathapp.ui.GameUiState
 import com.fadi.mathapp.ui.theme.MathAppTheme
 
+// composable function to display the result screen
 @Composable
 fun ResultScreen(
     uiState: GameUiState,
     onPlayAgain: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // variables to calculate the score and percentage
     val score = uiState.correctAnswers
     val total = uiState.totalQuestions
     val percentage = if (total > 0) (score.toFloat() / total * 100).toInt() else 0
 
+    // variables to display the message and color based on the score
     val (message, color) = when {
         percentage >= 80 -> Pair("Excellent!", Color(0xFF4CAF50))
         percentage >= 50 -> Pair("Good Job!", Color(0xFFFF9800))
         else -> Pair("Keep Practicing!", Color(0xFFF44336))
     }
 
+    // display the result screen
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -54,6 +58,8 @@ fun ResultScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+
+        // display quiz finished message
         Text(
             text = "Quiz Finished",
             style = MaterialTheme.typography.headlineMedium,
@@ -63,6 +69,7 @@ fun ResultScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        // card to display the score and details
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -78,6 +85,7 @@ fun ResultScreen(
                     .fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                // display message if they did good or bad based on message and color saved on variable.
                 Text(
                     text = message,
                     style = MaterialTheme.typography.displaySmall,
@@ -87,6 +95,7 @@ fun ResultScreen(
                 
                 Spacer(modifier = Modifier.height(16.dp))
 
+                // display score and total questions
                 Text(
                     text = "$score / $total",
                     style = MaterialTheme.typography.displayLarge,
@@ -97,10 +106,12 @@ fun ResultScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
+                    // display correct and wrong answers with icons and colors
                     ScoreDetail(
                         label = "Correct",
                         count = uiState.correctAnswers,
@@ -119,6 +130,7 @@ fun ResultScreen(
 
         Spacer(modifier = Modifier.height(48.dp))
 
+        // button to play again
         Button(
             onClick = onPlayAgain,
             modifier = Modifier
@@ -137,6 +149,7 @@ fun ResultScreen(
     }
 }
 
+// composable function to display the score details
 @Composable
 fun ScoreDetail(
     label: String,
@@ -146,6 +159,7 @@ fun ScoreDetail(
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            // display icon and count with color
             Icon(
                 imageVector = icon,
                 contentDescription = null,
@@ -168,6 +182,7 @@ fun ScoreDetail(
     }
 }
 
+// preview of the result screen
 @Preview(showBackground = true)
 @Composable
 fun ResultScreenPreview() {

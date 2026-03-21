@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fadi.mathapp.ui.theme.MathAppTheme
 
+// composable function to display the start screen
 @Composable
 fun StartHomeScreen(
     totalQuestions: String,
@@ -38,11 +39,13 @@ fun StartHomeScreen(
     onOperationChange: (String) -> Unit = {},
     onGameStart: () -> Unit = {},
 ) {
+    // display the start screen
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
         modifier = modifier.fillMaxSize()
     ) {
+        // title and subtitle
         Text(
             text = "Math Challenger",
             style = MaterialTheme.typography.displayMedium,
@@ -58,6 +61,7 @@ fun StartHomeScreen(
 
         Spacer(modifier = Modifier.height(48.dp))
 
+        // ask user for input
         OutlinedTextField(
             value = totalQuestions,
             onValueChange = onInputChange,
@@ -70,12 +74,14 @@ fun StartHomeScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        // choose operation
         Text(
             text = "Choose Operation",
             style = MaterialTheme.typography.labelLarge,
             modifier = Modifier.padding(bottom = 8.dp)
         )
 
+        // filter chip to choose operation
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(bottom = 32.dp)
@@ -96,6 +102,7 @@ fun StartHomeScreen(
             }
         }
 
+        // start game button
         Button(
             onClick = onGameStart,
             enabled = isInputValid,
@@ -115,6 +122,7 @@ fun StartHomeScreen(
     }
 }
 
+// preview of the start screen
 @Preview(showBackground = true)
 @Composable
 fun StartScreenPreview() {

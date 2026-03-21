@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import com.fadi.mathapp.ui.GameUiState
 import com.fadi.mathapp.ui.theme.MathAppTheme
 
+// composable function to display the question screen
 @Composable
 fun QuestionScreen(
     uiState: GameUiState,
@@ -41,10 +42,13 @@ fun QuestionScreen(
     onCancel: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+
+    // calculate the progress of the quiz
     val progress = if (uiState.totalQuestions > 0) {
         uiState.questionsCount.toFloat() / uiState.totalQuestions
     } else 0f
 
+    // display the question screen
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -52,6 +56,7 @@ fun QuestionScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
+        // display the score
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -72,6 +77,7 @@ fun QuestionScreen(
             )
         }
 
+        // display the progress bar
         LinearProgressIndicator(
             progress = { progress },
             modifier = Modifier
@@ -84,11 +90,13 @@ fun QuestionScreen(
             strokeCap = StrokeCap.Round
         )
 
+        // display the question and answer fields
         Column(
             modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
+            // display the the amount of questions answered and the total amount of questions
             Text(
                 text = "Question ${uiState.questionsCount} of ${uiState.totalQuestions}",
                 style = MaterialTheme.typography.labelLarge
@@ -96,6 +104,7 @@ fun QuestionScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
+            // display the question.
             Text(
                 text = "${uiState.firstNum} ${uiState.selectedOperation} ${uiState.secondNum} = ?",
                 style = MaterialTheme.typography.displayLarge,
@@ -105,6 +114,7 @@ fun QuestionScreen(
 
             Spacer(modifier = Modifier.height(48.dp))
 
+            // textfield to enter the user's answer
             OutlinedTextField(
                 value = userAnswer,
                 onValueChange = onAnswerChange,
@@ -127,6 +137,7 @@ fun QuestionScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
+            // button to submit the answer
             Button(
                 onClick = onSubmit,
                 modifier = Modifier
@@ -140,6 +151,7 @@ fun QuestionScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // button to cancel the quiz
             TextButton(onClick = onCancel) {
                 Text(
                     text = "Cancel Quiz",
@@ -151,6 +163,7 @@ fun QuestionScreen(
     }
 }
 
+// preview of the question screen
 @Preview(showBackground = true)
 @Composable
 fun QuestionScreenPreview() {

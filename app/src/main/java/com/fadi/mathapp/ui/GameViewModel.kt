@@ -10,11 +10,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlin.random.Random
 
+// ViewModel class for the Math App with variables to manage the game state and logic.
 class GameViewModel : ViewModel() {
 
+    // MutableStateFlow object to hold the current game state.
     private val _uiState = MutableStateFlow(GameUiState())
+    // Immutable StateFlow object to expose the current game state to the UI.
     val uiState: StateFlow<GameUiState> = _uiState.asStateFlow()
 
+    // Variables to manage the game state and logic.
     var inputTotalQuestions by mutableStateOf("")
         private set
 
@@ -24,6 +28,7 @@ class GameViewModel : ViewModel() {
     var inputUserAnswer by mutableStateOf("")
         private set
 
+    // Functions to update the game state and logic.
     fun updateInputTotalQuestions(newInput: String) {
         inputTotalQuestions = newInput
     }
@@ -36,6 +41,7 @@ class GameViewModel : ViewModel() {
         inputUserAnswer = newInput
     }
 
+    // Functions to start and reset the game.
     fun startGame() {
         val questionsCount = inputTotalQuestions.toIntOrNull() ?: 0
         _uiState.update { currentState ->
@@ -51,6 +57,7 @@ class GameViewModel : ViewModel() {
         generateNewQuestion()
     }
 
+    // Function to check the user's answer and update the game state.
     fun checkAnswer() {
         val userAnswer = inputUserAnswer.toIntOrNull()
         val correctAnswer = calculateCorrectAnswer()
@@ -66,6 +73,7 @@ class GameViewModel : ViewModel() {
         generateNewQuestion()
     }
 
+    // Function to calculate the correct answer based on the current game state.
     private fun calculateCorrectAnswer(): Int {
         val state = _uiState.value
         return when (state.selectedOperation) {
@@ -76,6 +84,7 @@ class GameViewModel : ViewModel() {
         }
     }
 
+    // Function to reset the game state and variables.
     fun resetGame() {
         inputTotalQuestions = ""
         inputUserAnswer = ""
@@ -83,6 +92,7 @@ class GameViewModel : ViewModel() {
         _uiState.value = GameUiState()
     }
 
+    // Function to generate a new question and update the game state.
     private fun generateNewQuestion() {
         _uiState.update { currentState ->
             if (currentState.questionsCount < currentState.totalQuestions) {
@@ -100,6 +110,7 @@ class GameViewModel : ViewModel() {
         }
     }
 
+    // Extension property to check if the input is valid for the game.
     val isInputValid: Boolean
         get() = (inputTotalQuestions.toIntOrNull() ?: 0) > 0
 }

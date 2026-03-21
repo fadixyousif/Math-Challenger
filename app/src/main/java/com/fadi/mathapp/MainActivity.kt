@@ -19,6 +19,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MathAppTheme {
+                // call the MathApp composable function to start the app.
                 MathApp()
             }
         }

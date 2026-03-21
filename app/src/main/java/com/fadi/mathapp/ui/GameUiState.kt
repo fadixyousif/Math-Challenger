@@ -1,5 +1,6 @@
 package com.fadi.mathapp.ui
 
+// data class to hold the game state
 data class GameUiState(
     val questionsCount: Int = 0,
     val selectedOperation: String = "+",
